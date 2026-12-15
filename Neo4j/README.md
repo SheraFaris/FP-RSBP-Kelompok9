@@ -23,3 +23,37 @@
 | **CQ7** | `NOT EXISTS` relasi `MEMILIKI_CATATAN` jenis `catatan_servis` | <img src="output/cq7.png" alt="Output CQ7" width="1900"> |
 | **CQ8** | `WHERE p.peran = 'anggota' AND p.izinBawaKeluar IS NULL` | <img src="output/cq8.png" alt="Output CQ8" width="1900"> |
 | **CQ9** | Gabungan filter `level >= levelMinimal`, `coalesce(masalahAktif, false) = false`, `EXISTS` servis/pengecualian | <img src="output/cq9.png" alt="Output CQ9" width="1900"> |
+
+
+---
+
+## Query Verifikasi Tambahan & Pencarian Jalur (V1–V4)
+
+Selain CQ1–CQ9, dilakukan 4 query verifikasi tambahan (dari `03_queries_cq.cypher`) untuk membuktikan pemenuhan cakupan minimum rubrik: idempotensi, multiple inheritance, relasi simetris, dan pencarian jalur (`shortestPath`).
+
+### V1 — Verifikasi Jumlah Node, Tipe Relasi & Idempotensi
+Membuktikan cakupan minimum terpenuhi (`≥ 30` individu, `≥ 6` tipe relasi) dan `02_seed_data.cypher` aman dijalankan ulang tanpa duplikasi.
+- **Expected Output:** `totalClass = 25`, `totalIndividual = 43` (23 alat + 3 perangkat + 4 pengguna + 13 catatan), `totalFungsi = 3`, `jumlahTipeRelasi = 7` (`IS_A`, `INSTANCE_OF`, `MEMBUTUHKAN`, `KOMPATIBEL_DENGAN`, `TINGKATAN_LANJUTAN`, `MEMILIKI_CATATAN`, `MEMPUNYAI_FUNGSI`).
+
+![Output V1](output/v1.png)
+
+### V2 — Verifikasi Multiple Inheritance & Hierarki Kelas (`IS_A*0..`)
+Membuktikan satu individu (`gitar_elektrik`) mewarisi dua cabang kelas sekaligus (sumber bunyi + cara main) hingga ke kelas akar (`entitas_studio`), sepadan dengan `semua_kelas(gitar_elektrik, K)` di Prolog.
+- **Expected Output:** `individu = "gitar_elektrik"`, `semuaKelas = ["elektrofon", "alat_musik", "entitas_studio", "alat_petik"]`.
+
+![Output V2](output/v2.png)
+
+### V3 — Verifikasi Relasi Simetris (`KOMPATIBEL_DENGAN`)
+Membuktikan relasi `KOMPATIBEL_DENGAN` yang disimpan satu arah (`drum_akustik -> bass_elektrik`) tetap dapat di-query dua arah menggunakan pola tanpa panah `-[:KOMPATIBEL_DENGAN]-`.
+- **Expected Output:** `alat = "bass_elektrik"`, `kompatibelDengan = "drum_akustik"`.
+
+![Output V3](output/v3.png)
+
+### V4 — Pencarian Jalur Terpendek (`shortestPath`)
+Membuktikan kapabilitas pencarian jalur (*path search*) Neo4j antar alat musik melalui kombinasi relasi `TINGKATAN_LANJUTAN` dan `KOMPATIBEL_DENGAN` dari `gitar_akustik` menuju `drum_akustik`.
+- **Expected Output:**
+  - `jalurNode`: `["gitar_akustik", "gitar_elektrik", "bass_elektrik", "drum_akustik"]`
+  - `jalurRelasi`: `["TINGKATAN_LANJUTAN", "TINGKATAN_LANJUTAN", "KOMPATIBEL_DENGAN"]`
+  - `panjangJalur`: `3`
+
+![Output V4](output/v4.png)
