@@ -3,6 +3,8 @@
 | Nama | NRP |
 |---|---|
 |Ananda Faris Ghazi Ramadhan|5025231280|
+|Muhammad Zahran Rizki Primanda|5025241107|
+|Rafly Al Fahrezi|5025241131
 
 
 **Contact Person Kelompok: 087723873537**
