@@ -1,0 +1,8 @@
+CREATE CONSTRAINT class_nama IF NOT EXISTS
+FOR (c:Class) REQUIRE c.nama IS UNIQUE;
+
+CREATE CONSTRAINT individual_nama IF NOT EXISTS
+FOR (i:Individual) REQUIRE i.nama IS UNIQUE;
+
+CREATE CONSTRAINT fungsi_nama IF NOT EXISTS
+FOR (f:Fungsi) REQUIRE f.nama IS UNIQUE;
