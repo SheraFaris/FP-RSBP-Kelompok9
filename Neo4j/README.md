@@ -31,22 +31,22 @@
 
 Selain CQ1–CQ9, dilakukan 4 query verifikasi tambahan (dari `03_queries_cq.cypher`) untuk membuktikan pemenuhan cakupan minimum rubrik: idempotensi, multiple inheritance, relasi simetris, dan pencarian jalur (`shortestPath`).
 
-### V1 — Verifikasi Jumlah Node, Tipe Relasi & Idempotensi
+### V1. Verifikasi Jumlah Node, Tipe Relasi & Idempotensi
 Membuktikan cakupan minimum terpenuhi (`≥ 30` individu, `≥ 6` tipe relasi) dan `02_seed_data.cypher` aman dijalankan ulang tanpa duplikasi.
 
 ![Output V1](output/v1.png)
 
-### V2 — Verifikasi Multiple Inheritance & Hierarki Kelas (`IS_A*0..`)
+### V2. Verifikasi Multiple Inheritance & Hierarki Kelas (`IS_A*0..`)
 Membuktikan satu individu (`gitar_elektrik`) mewarisi dua cabang kelas sekaligus (sumber bunyi + cara main) hingga ke kelas akar (`entitas_studio`), sepadan dengan `semua_kelas(gitar_elektrik, K)` di Prolog.
 
 ![Output V2](output/v2.png)
 
-### V3 — Verifikasi Relasi Simetris (`KOMPATIBEL_DENGAN`)
+### V3. Verifikasi Relasi Simetris (`KOMPATIBEL_DENGAN`)
 Membuktikan relasi `KOMPATIBEL_DENGAN` yang disimpan satu arah (`drum_akustik -> bass_elektrik`) tetap dapat di-query dua arah menggunakan pola tanpa panah `-[:KOMPATIBEL_DENGAN]-`.
 
 ![Output V3](output/v3.png)
 
-### V4 — Pencarian Jalur Terpendek (`shortestPath`)
+### V4. Pencarian Jalur Terpendek (`shortestPath`)
 Membuktikan kapabilitas pencarian jalur (*path search*) Neo4j antar alat musik melalui kombinasi relasi `TINGKATAN_LANJUTAN` dan `KOMPATIBEL_DENGAN` dari `gitar_akustik` menuju `drum_akustik`.
 
 ![Output V4](output/v4.png)
